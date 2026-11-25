@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "killers": [
     { "id": "trapper", "en": "The Trapper", "ru": "Охотник", "order": 1 },
     { "id": "wraith", "en": "The Wraith", "ru": "Призрак", "order": 2 },
@@ -34,7 +34,7 @@
     { "id": "skull_merchant", "en": "The Skull Merchant", "ru": "Торговка черепами", "order": 31 },
     { "id": "singularity", "en": "The Singularity", "ru": "Сингулярность", "order": 32 },
     { "id": "xenomorph", "en": "The Xenomorph", "ru": "Ксеноморф", "order": 33 },
-    { "id": "good_guy", "en": "The Good Guy", "ru": "Хороший парень", "order": 34 },
+    { "id": "good_guy", "en": "The Good Guy", "ru": "Хороший парень", "order": 34, "delisted": true },
     { "id": "unknown", "en": "The Unknown", "ru": "Неведомое", "order": 35 },
     { "id": "lich", "en": "The Lich", "ru": "Лич", "order": 36 },
     { "id": "dark_lord", "en": "The Dark Lord", "ru": "Тёмный властелин", "order": 37 },
@@ -44,6 +44,7 @@
     { "id": "krasue", "en": "The Krasue", "ru": "Красу", "order": 41 },
     { "id": "first", "en": "The First", "ru": "Первый", "order": 42, "ru_unverified": true },
     { "id": "slasher", "en": "The Slasher", "ru": "Слэшер", "order": 43, "ru_unverified": true },
-    { "id": "judgment", "en": "The Judgment", "ru": "Правосудие", "order": 44, "ru_unverified": true }
+    { "id": "judgment", "en": "The Judgment", "ru": "Правосудие", "order": 44, "ru_unverified": true },
+    { "id": "terrifier", "en": "The Terrifier", "ru": "Ужасающий", "order": 45, "ru_unverified": true }
   ]
 }

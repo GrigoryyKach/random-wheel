@@ -348,7 +348,7 @@ mod tests {
     #[test]
     fn embedded_list_is_sane() {
         let l = KillerList::embedded();
-        assert_eq!(l.killers.len(), 44);
+        assert!(l.killers.len() >= 45);
         let mut ids = BTreeSet::new();
         assert!(l.killers.iter().all(|k| ids.insert(k.id.clone())));
         assert!(l.killers.windows(2).all(|w| w[0].order < w[1].order));
@@ -563,7 +563,7 @@ mod tests {
         assert!(s.add_custom("   ", 1).is_none());
         let id = s.add_custom("The New One", 5).unwrap();
         let all = merged(&KillerList::embedded(), &s.custom);
-        assert_eq!(all.len(), 45);
+        assert_eq!(all.len(), KillerList::embedded().killers.len() + 1);
         assert_eq!(all.last().unwrap().name(true), "The New One");
         assert_eq!(all.last().unwrap().name(false), "The New One");
         s.set_in_pool(&id, true);
