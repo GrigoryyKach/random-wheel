@@ -8,6 +8,7 @@ use eframe::egui::{
 
 use crate::config::{Config, Tab, View};
 use crate::i18n::{self, Lang};
+use crate::lucide::{self, Icon};
 use crate::nimvoro::{self, UpdateState, Updater};
 use crate::support;
 use crate::update_ui;
@@ -402,7 +403,7 @@ impl App {
     /// The List / Wheel switch and the full-screen button.
     fn toolbar(&mut self, ui: &mut Ui, p: &Pal) {
         let t = self.s();
-        let items = [Seg { label: t.list, icon: Some(theme::icon_list) }, Seg { label: t.wheel, icon: Some(theme::icon_wheel) }];
+        let items = [Seg { label: t.list, icon: Some(theme::icon_list) }, Seg { label: t.wheel, icon: Some(icon_wheel_mode) }];
         let seg_w = theme::segmented_width(ui, &items, p);
         let (row, _) = ui.allocate_exact_size(vec2(seg_w + 8.0 + 40.0, 40.0), Sense::hover());
         let mut child = ui.new_child(UiBuilder::new().max_rect(row).layout(Layout::left_to_right(Align::Min)));
@@ -821,6 +822,11 @@ impl App {
             self.close_outcome(ctx, remove);
         }
     }
+}
+
+/// The "Wheel" mode in the List / Wheel switch: a pie with sectors.
+fn icon_wheel_mode(painter: &egui::Painter, c: egui::Pos2, col: Color32) {
+    lucide::paint(painter, Icon::ChartPie, c, 16.0, col);
 }
 
 fn switch_row(ui: &mut Ui, p: &Pal, title: &str, hint: &str, value: &mut bool) -> bool {

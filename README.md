@@ -4,6 +4,7 @@ A wheel of fortune for Windows and Linux: type the participants in the panel on 
 Written in Rust (eframe/egui): a single executable with no dependencies that works offline.
 
 The look is the NIMVORO suite base: a graphite ramp in light and dark, IBM Plex Sans and Plex Mono (bundled, Latin and Cyrillic subset, SIL Open Font License, see `assets/fonts/OFL.txt`), hairlines instead of shadows, and one vermilion accent that matches the wheel pointer.
+Interface icons are from [Lucide](https://lucide.dev) (ISC licence, `assets/fonts/LICENSE-lucide.txt`): `assets/fonts/lucide.ttf` is the official `lucide-static` 1.88.0 font cut down to the glyphs in use (`tools/subset_lucide.py`).
 The wheel itself is the only coloured object: twelve evenly lit colours, a rim with a peg at every segment border, and a solid pointer.
 
 ## Languages
@@ -103,7 +104,8 @@ src/dbd_strings.rs  strings of the Dead by Daylight tab
 data/dbd_killers.json  the killer list, also fetched from GitHub by running apps
 src/strings.rs  interface strings (English, Russian, Ukrainian)
 src/wheel.rs    random number generator, rotation maths, wheel painting
-src/theme.rs    shared: light/dark palette, theme mode, widgets, icons
+src/theme.rs    shared: light/dark palette, theme mode, widgets, icon helpers
+src/lucide.rs   shared: the Lucide icon list and painting (font in assets/fonts/lucide.ttf)
 src/i18n.rs     shared: language, string tables, plurals, language/theme rows
 src/nimvoro.rs  shared: update check and hand-off to the launcher
 src/selfupdate.rs  shared: self-update without the launcher (download, SHA-256, swap, restart)
@@ -112,7 +114,7 @@ src/import.rs   reading .txt/.csv and detecting the encoding
 src/config.rs   config.json
 ```
 
-`theme.rs`, `i18n.rs` and `nimvoro.rs` are shared modules, copied byte for byte into the other Rust tools of the suite. Their API is described in the file headers.
+`theme.rs`, `lucide.rs`, `i18n.rs` and `nimvoro.rs` are shared modules, copied byte for byte into the other Rust tools of the suite. Their API is described in the file headers.
 
 ## Tests
 

@@ -7,6 +7,7 @@ mod dbd_io;
 mod dbd_strings;
 mod i18n;
 mod import;
+mod lucide;
 mod nimvoro;
 mod selfupdate;
 mod strings;
